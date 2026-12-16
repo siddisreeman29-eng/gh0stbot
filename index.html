@@ -314,7 +314,6 @@
       margin: 0.2rem 0.2rem 0 0;
     }
 
-    /* Legal Cards (Terms of Service & Privacy Policy) */
     .legal-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -349,6 +348,15 @@
 
     .legal-card li {
       margin-bottom: 0.55rem;
+    }
+
+    .legal-card code {
+      background: #13201b;
+      color: var(--neon);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
     }
 
     footer {
@@ -409,10 +417,3 @@
       >
         + Add to Discord
       </a>
-      <button class="btn-copy" id="copyBtn" onclick="copyInvite()">
-        Copy Invite Link
-      </button>
-    </div>
-
-    <div class="terminal">
-      <div class="terminal-bar">
