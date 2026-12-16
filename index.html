@@ -42,7 +42,6 @@
       line-height: 1.6;
     }
 
-    /* Top Nav */
     nav {
       max-width: 1020px;
       margin: 0 auto;
@@ -80,14 +79,15 @@
 
     .nav-links {
       display: flex;
-      gap: 1.5rem;
+      gap: 1.4rem;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
       transition: color 0.15s;
     }
@@ -96,7 +96,6 @@
       color: var(--neon);
     }
 
-    /* Hero Section */
     .hero {
       max-width: 880px;
       margin: 0 auto;
@@ -180,7 +179,6 @@
       color: var(--neon);
     }
 
-    /* Terminal Preview */
     .terminal {
       max-width: 720px;
       margin: 3rem auto 0;
@@ -224,18 +222,17 @@
       border-radius: 4px;
     }
 
-    /* Sections */
     .section {
       max-width: 980px;
       margin: 0 auto;
-      padding: 3rem 1.5rem;
+      padding: 2.8rem 1.5rem;
     }
 
     .section-title {
       font-family: var(--mono);
       font-size: 1.35rem;
       color: var(--neon);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.4rem;
       display: flex;
       align-items: center;
       gap: 0.6rem;
@@ -277,7 +274,6 @@
       font-size: 0.93rem;
     }
 
-    /* Tier Table */
     .tier-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -318,6 +314,43 @@
       margin: 0.2rem 0.2rem 0 0;
     }
 
+    /* Legal Cards (Terms of Service & Privacy Policy) */
+    .legal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .legal-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem;
+      scroll-margin-top: 1.5rem;
+    }
+
+    .legal-card:target {
+      border-color: var(--neon);
+      box-shadow: 0 0 24px rgba(0, 255, 136, 0.15);
+    }
+
+    .legal-card h3 {
+      font-family: var(--mono);
+      color: var(--neon);
+      font-size: 1.08rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .legal-card ul {
+      padding-left: 1.15rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .legal-card li {
+      margin-bottom: 0.55rem;
+    }
+
     footer {
       text-align: center;
       padding: 2.5rem 1.5rem;
@@ -326,6 +359,22 @@
       font-family: var(--mono);
       font-size: 0.82rem;
       margin-top: 2rem;
+    }
+
+    .footer-links {
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+    }
+
+    .footer-links a {
+      color: var(--neon);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
@@ -339,7 +388,9 @@
     <div class="nav-links">
       <a href="#setup">Setup</a>
       <a href="#commands">Commands</a>
-      <a href="https://discord.com/oauth2/authorize?client_id=1582632277807206463&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener noreferrer" style="color: var(--neon);">Invite</a>
+      <a href="#terms">Terms</a>
+      <a href="#privacy">Privacy</a>
+      <a href="https://discord.com" target="_blank" rel="noopener noreferrer" style="color: var(--neon);">Invite</a>
     </div>
   </nav>
 
@@ -352,7 +403,7 @@
     <div class="btn-row">
       <a
         class="btn-invite"
-        href="https://discord.com/oauth2/authorize?client_id=1582632277807206463&permissions=8&integration_type=0&scope=bot+applications.commands"
+        href="https://discord.com"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -365,27 +416,3 @@
 
     <div class="terminal">
       <div class="terminal-bar">
-        <span class="dot r"></span>
-        <span class="dot y"></span>
-        <span class="dot g"></span>
-        <span style="margin-left: 0.5rem;">discord://gh0st-bot/setup</span>
-      </div>
-      <div class="terminal-body">
-        <div class="cmd-line">&gt; /setup admin:<span class="tag">@Admin</span> moderator:<span class="tag">@Mod</span> helper:<span class="tag">@Helper</span></div>
-        <div>[✔] Staff hierarchy synced for this server.</div>
-        <div>[✔] Helpers unlocked: /timeout, /warn</div>
-        <div>[✔] Moderators unlocked: /purge + Helper commands</div>
-        <div>[✔] Admins unlocked: /kick, /ban + all staff commands</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="setup">
-    <h2 class="section-title">&gt;_ Quick Setup Guide</h2>
-    <div class="grid-3">
-      <div class="card">
-        <div class="card-step">STEP 01</div>
-        <h3>Invite gh0st bot</h3>
-        <p>Click <strong>Add to Discord</strong>, pick your server, and authorize the required permissions.</p>
-      </div>
-      <div class="card">
