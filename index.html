@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gh0st bot // Discord Cyber Moderation & Utility</title>
+  <style>
+    :root {
+      --bg: #050807;
+      --bg-panel: #0b110f;
+      --bg-card: #0f1714;
+      --border: #1a2e26;
+      --neon: #00ff88;
+      --neon-cyan: #00e5ff;
+      --neon-glow: rgba(0, 255, 136, 0.35);
+      --text: #e6f4ee;
+      --muted: #7f998e;
+      --mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+        radial-gradient(circle at 50% 0%, rgba(0, 255, 136, 0.12) 0%, transparent 60%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* Top Nav */
+    nav {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--neon);
+      box-shadow: 0 0 10px var(--neon);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover {
+      color: var(--neon);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 3.5rem;
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--neon);
+      background: rgba(0, 255, 136, 0.08);
+      border: 1px solid rgba(0, 255, 136, 0.3);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.4rem;
+      letter-spacing: 0.05em;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 6.5vw, 4.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 1.1rem;
+    }
+
+    h1 span {
+      color: var(--neon);
+      text-shadow: 0 0 28px var(--neon-glow);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.12rem;
+      max-width: 600px;
+      margin: 0 auto 2.2rem;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-invite {
+      background: var(--neon);
+      color: #03110a;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 0.95rem 2.1rem;
+      border-radius: 10px;
+      text-decoration: none;
+      box-shadow: 0 0 25px var(--neon-glow);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-invite:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 40px rgba(0, 255, 136, 0.6);
+    }
+
+    .btn-copy {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      padding: 0.95rem 1.5rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .btn-copy:hover {
+      border-color: var(--neon);
+      color: var(--neon);
+    }
+
+    /* Terminal Preview */
+    .terminal {
+      max-width: 720px;
+      margin: 3rem auto 0;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      text-align: left;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .terminal-bar {
+      background: #0e1613;
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot.r { background: #ff5f56; }
+    .dot.y { background: #ffbd2e; }
+    .dot.g { background: #27c93f; }
+
+    .terminal-body {
+      padding: 1.25rem 1.4rem;
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      color: #c5ded3;
+    }
+
+    .cmd-line { color: var(--neon); margin-bottom: 0.6rem; }
+    .tag {
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--neon-cyan);
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+    }
+
+    /* Sections */
+    .section {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+
+    .section-title {
+      font-family: var(--mono);
+      font-size: 1.35rem;
+      color: var(--neon);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(0, 255, 136, 0.45);
+      transform: translateY(-3px);
+    }
+
+    .card-step {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--neon);
+      margin-bottom: 0.4rem;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Tier Table */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .tier-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .tier-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    .t-helper { background: rgba(0, 229, 255, 0.14); color: var(--neon-cyan); }
+    .t-mod { background: rgba(0, 255, 136, 0.14); color: var(--neon); }
+    .t-admin { background: rgba(255, 82, 119, 0.15); color: #ff6b8b; }
+
+    .cmd-pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      background: #13201b;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      margin: 0.2rem 0.2rem 0 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="brand">
+      <span class="status-dot"></span>
+      gh0st_bot
+    </a>
+    <div class="nav-links">
+      <a href="#setup">Setup</a>
+      <a href="#commands">Commands</a>
+      <a href="https://discord.com/oauth2/authorize?client_id=1582632277807206463&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener noreferrer" style="color: var(--neon);">Invite</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="pill">// ONLINE 24/7 • SLASH COMMANDS READY</div>
+    <h1>Control Your Server With <span>gh0st bot</span></h1>
+    <p>
+      Cyber-fast Discord moderation with per-server role setup. Configure your Helpers, Moderators, and Admins in seconds using a single command.
+    </p>
+    <div class="btn-row">
+      <a
+        class="btn-invite"
+        href="https://discord.com/oauth2/authorize?client_id=1582632277807206463&permissions=8&integration_type=0&scope=bot+applications.commands"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        + Add to Discord
+      </a>
+      <button class="btn-copy" id="copyBtn" onclick="copyInvite()">
+        Copy Invite Link
+      </button>
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span class="dot r"></span>
+        <span class="dot y"></span>
+        <span class="dot g"></span>
+        <span style="margin-left: 0.5rem;">discord://gh0st-bot/setup</span>
+      </div>
+      <div class="terminal-body">
+        <div class="cmd-line">&gt; /setup admin:<span class="tag">@Admin</span> moderator:<span class="tag">@Mod</span> helper:<span class="tag">@Helper</span></div>
+        <div>[✔] Staff hierarchy synced for this server.</div>
+        <div>[✔] Helpers unlocked: /timeout, /warn</div>
+        <div>[✔] Moderators unlocked: /purge + Helper commands</div>
+        <div>[✔] Admins unlocked: /kick, /ban + all staff commands</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="setup">
+    <h2 class="section-title">&gt;_ Quick Setup Guide</h2>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-step">STEP 01</div>
+        <h3>Invite gh0st bot</h3>
+        <p>Click <strong>Add to Discord</strong>, pick your server, and authorize the required permissions.</p>
+      </div>
+      <div class="card">
